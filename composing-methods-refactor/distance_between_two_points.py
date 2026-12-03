@@ -1,21 +1,36 @@
-# Written by Kamran Bigdely
-# Example for Compose Methods: Extract Method.
+
+"""Calculate distances between two points."""
 
 import math
-xc1 = 4
-yc1 = 4.25
 
-xc2 = 53
-yc2 = -5.35
-# Calculate the distance between the two circle
-distance = math.sqrt((xc1-xc2)**2 + (yc1 - yc2)**2)
-print('distance', distance)
-# *** somewhere else in your program ***
-xa = -36
-ya = 97
 
-xb = .34
-yb = .91
-# calcualte the length of vector AB vector which is a vector between A and B points.
-length = math.sqrt((xa-xb)*(xa-xb) + (ya-yb)*(ya-yb))
-print('length', length)
+def calculate_distance(x1, y1, x2, y2):
+    """Calculate the Euclidean distance between two points."""
+    x_difference = x1 - x2
+    y_difference = y1 - y2
+
+    return math.sqrt(
+        x_difference ** 2 + y_difference ** 2
+    )
+
+
+def main():
+    """Calculate and display two distances."""
+
+    # Distance between two circle centers.
+    x1, y1 = 4, 4.25
+    x2, y2 = 53, -5.35
+
+    distance = calculate_distance(x1, y1, x2, y2)
+    print("Distance:", distance)
+
+    # Length of vector AB.
+    xa, ya = -36, 97
+    xb, yb = 0.34, 0.91
+
+    length = calculate_distance(xa, ya, xb, yb)
+    print("Length:", length)
+
+
+if __name__ == "__main__":
+    main()

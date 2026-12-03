@@ -1,53 +1,119 @@
-# By Kamran Bigdely Nov. 2020
-# Replace temp variable with query
 
-# TODO: Use 'extract method' refactoring technique to improve this code.
-# TODO: If required, use 'replace temp variable with query' technique to make it easier to extract methods.
+"""Manage student graduation and employer notifications."""
+
+MIN_GPA = 2.5
+TOP_STUDENT_PERCENTILE = 0.9
+
 
 class Employer:
+    """Represent an employer receiving student contact information."""
+
     def __init__(self, name):
         self.name = name
+
     def send(self, students):
-        print("Students' contact info were sent to", self.name + '.')
+        """Send student contact information to the employer."""
+        print(
+            "Students' contact info were sent to",
+            self.name + "."
+        )
+
 
 class Student:
+    """Represent a student and their academic information."""
+
     def __init__(self, gpa, name):
         self.gpa = gpa
         self.name = name
+
     def get_gpa(self):
+        """Return the student's GPA."""
         return self.gpa
+
     def send_congrat_email(self):
-        print("Congrats", self.name + ". You graduated successfully!")
+        """Send a graduation congratulation message."""
+        print(
+            "Congrats",
+            self.name + ". You graduated successfully!"
+        )
+
 
 class School:
-    def __init__(self, students) -> None:
+    """Manage students and graduation activities."""
+
+    def __init__(self, students):
         self.students = students
+
+    def get_passed_students(self):
+        """Return students who meet the minimum GPA."""
+        return [
+            student
+            for student in self.students
+            if student.get_gpa() > MIN_GPA
+        ]
+
+    def print_graduated_students(self):
+        """Display the names of graduated students."""
+        print("*** Students who graduated ***")
+
+        for student in self.get_passed_students():
+            print(student.name)
+
+        print("****************************")
+
+    def send_congratulation_emails(self):
+        """Send congratulation emails to graduated students."""
+        for student in self.get_passed_students():
+            student.send_congrat_email()
+
+    def get_top_students(self):
+        """Return the top 10 percent of graduated students."""
+        passed_students = sorted(
+            self.get_passed_students(),
+            key=lambda student: student.get_gpa()
+        )
+
+        top_student_index = int(
+            TOP_STUDENT_PERCENTILE * len(passed_students)
+        )
+
+        return passed_students[top_student_index:]
+
+    def notify_top_employers(self):
+        """Send top students' contact information to employers."""
+        top_employers = [
+            Employer("Microsoft"),
+            Employer("Free Software Foundation"),
+            Employer("Google")
+        ]
+
+        top_students = self.get_top_students()
+
+        for employer in top_employers:
+            employer.send(top_students)
+
     def process_graduation(self):
-        # Find the students in the school who have successfully graduated.
-        min_gpa = 2.5 # minimum acceptable GPA
-        passed_students = []
-        for s in self.students:
-            if s.get_gpa() > min_gpa:
-                passed_students.append(s)
+        """Coordinate the school's graduation process."""
+        self.print_graduated_students()
+        self.send_congratulation_emails()
+        self.notify_top_employers()
 
-        # print student's name who graduated.
-        print('*** Student who graduated *** ')
-        for s in passed_students:
-            print(s.name)
-        print('****************************')
-        # Send congrat emails to them.
-        for s in passed_students:
-            s.send_congrat_email()
-        # Find the top 10% of them and send their contact to the top employers
-        passed_students.sort(key=lambda s: s.get_gpa())
-        percentile = 0.9
-        index = int(percentile * len(passed_students))
-        top_10_percent = passed_students[index:]
-        top_employers = [Employer('Microsoft'), Employer('Free Software Foundation'), Employer('Google')]
-        for e in top_employers:
-            e.send(top_10_percent)
 
-students = [Student(2.1, 'donald'), Student(2.3, 'william'), Student(2.7, 'toro'),
-            Student(3.9, 'lili'), Student(3.2,'kami'), Student(3,'sarah')]
-school  = School(students)
-school.process_graduation()
+def main():
+    """Create students and process their graduation."""
+
+    students = [
+        Student(2.1, "donald"),
+        Student(2.3, "william"),
+        Student(2.7, "toro"),
+        Student(3.9, "lili"),
+        Student(3.2, "kami"),
+        Student(3.0, "sarah")
+    ]
+
+    school = School(students)
+    school.process_graduation()
+
+
+if __name__ == "__main__":
+    main()

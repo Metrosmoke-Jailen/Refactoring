@@ -1,13 +1,35 @@
-# Adapted from a Java code in the "Refactoring" book by Martin Fowler.
 
-# TODO: Replace temporary variable with extracted method/query
+"""Calculate an item's final price after a discount."""
 
-# Code snippet. Not runnable.
-def get_price():
-    base_price = quantity * item_price
-    discount_factor = 0
-    if base_price > 1000:
-        discount_factor = 0.95
-    else:
-        discount_factor = 0.98
-    return base_price * discount_factor
+
+def get_base_price(quantity, item_price):
+    """Calculate the price before applying a discount."""
+    return quantity * item_price
+
+
+def get_discount_factor(quantity, item_price):
+    """Determine the discount based on the base price."""
+    if get_base_price(quantity, item_price) > 1000:
+        return 0.95
+
+    return 0.98
+
+
+def get_price(quantity, item_price):
+    """Calculate the final discounted price."""
+    return (
+        get_base_price(quantity, item_price)
+        * get_discount_factor(quantity, item_price)
+    )
+
+
+def main():
+    """Demonstrate the price calculation."""
+    quantity = 20
+    item_price = 60
+
+    print("Final price:", get_price(quantity, item_price))
+
+
+if __name__ == "__main__":
+    main()
