@@ -1,4 +1,5 @@
 import os
+from urllib import response
 import requests
 
 from datetime import datetime, timedelta
@@ -36,29 +37,41 @@ def get_letter_for_units(units):
 @app.route('/results')
 def results():
     """Displays results for current weather conditions."""
-    city = request.args.get('users_city')
-    units = request.args.get('requested_units')
+    city = request.args.get('city')
+    units = request.args.get('units')
 
     url = 'http://api.openweathermap.org/data/2.5/weather'
     params = {
-        'appid': API_KEY,
-        'place': city,
-        'units': units
+    'appid': API_KEY,
+    'q': city,
+    'units': units
     }
-    result_json = requests.get(url, params=params).json()
+    response = requests.get(
+    url,
+    params=params,
+    timeout=10
+    )
+
+    response.raise_for_status()
+
+    result_json = response.json()
 
     context = {
         'date': datetime.now(),
         'city': result_json['name'],
         'description': result_json['weather'][0]['description'],
-        'temp': result_json['main']['temperature'],
+        'temp': result_json['main']['temp'],
         'humidity': result_json['main']['humidity'],
         'wind_speed': result_json['wind']['speed'],
-        'units_letter': get_letter_for_units(units)
+        'units_letter': get_letter_for_units(units),
+        'wind_unit': get_wind_unit(units)
     }
 
     return render_template('results.html', **context)
 
+def get_wind_unit(units):
+    """Return the appropriate wind speed unit."""
+    return 'miles/hour' if units == 'imperial' else 'meters/second'
 
 if __name__ == '__main__':
     app.run()

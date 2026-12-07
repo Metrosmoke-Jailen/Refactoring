@@ -64,35 +64,67 @@ def pizza_order_form():
 
 @app.route('/order', methods=['POST'])
 def pizza_order_submit():
-    order_name = request.form.get('name')
-    pizza_size_str = request.form.get('size')
+    order_name = request.form.get('order_name')
+    pizza_size_str = request.form.get('pizza_size')
     crust_type_str = request.form.get('crust_type')
-    toppings_list = request.form.get('toppings')
+    toppings_list = request.form.getlist('toppings')
+
+    pizza_size = PizzaSize[pizza_size_str]
+    crust_type = CrustType[crust_type_str]
 
     pizza = Pizza(
         order_name=order_name,
-        size=pizza_size_str,
-        crust_type=crust_type_str)
-    print(pizza.size)
+        size=pizza_size,
+        crust_type=crust_type
+    )
+    
+    for topping_str in toppings_list:
+        topping = ToppingType[topping_str]
 
-    for topping_str in ToppingType:
-        pizza.toppings.append(PizzaTopping(topping=topping_str))
+        pizza.toppings.append(
+            PizzaTopping(topping_type=topping)
+        )
 
-    db.session.add(pizza)
-
-    flash('Your order has been submitted!')
-    return redirect(url_for('/'))
-
-@app.route('/fulfill', methods=['POST'])
-def fulfill_order():
-    pizza_id = request.form.get('pizza_id')
-    pizza = Pizza.query.filter_by(id=pizza_id).one()
-
-    pizza.fulfilled = True
     db.session.add(pizza)
     db.session.commit()
 
-    flash(f'The order for {pizza.order_name} has been fulfilled.')
+    flash('Your order has been submitted!')
+    return redirect(url_for('home'))
+
+@app.route('/order', methods=['POST'])
+def pizza_order_submit():
+    """Process and save a new pizza order."""
+
+    order_name = request.form.get('order_name')
+    pizza_size_str = request.form.get('pizza_size')
+    crust_type_str = request.form.get('crust_type')
+    toppings_list = request.form.getlist('toppings')
+
+    # Convert submitted values into enum members.
+    pizza_size = PizzaSize[pizza_size_str]
+    crust_type = CrustType[crust_type_str]
+
+    # Create the pizza order.
+    pizza = Pizza(
+        order_name=order_name,
+        size=pizza_size,
+        crust_type=crust_type
+    )
+
+    # Add only the toppings selected by the customer.
+    for topping_str in toppings_list:
+        topping = ToppingType[topping_str]
+
+        pizza.toppings.append(
+            PizzaTopping(topping_type=topping)
+        )
+
+    # Save the order to the database.
+    db.session.add(pizza)
+    db.session.commit()
+
+    flash('Your order has been submitted!')
+
     return redirect(url_for('home'))
 
 if __name__ == '__main__':
