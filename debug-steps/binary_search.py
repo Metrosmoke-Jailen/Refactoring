@@ -3,10 +3,10 @@ Exercise 4
 
 PART 1: Gather Information
 Gather information about the source of the error and paste your findings here. E.g.:
-- What is the expected vs. the actual output?
-- What error message (if any) is there?
-- What line number is causing the error?
-- What can you deduce about the cause of the error?
+- What is the expected vs. the actual output? Expected: 4, Actual: RecursionError, IndentationError
+- What error message (if any) is there? IndentationError: unindent does not match any outer indentation level, RecursionError: maximum recursion depth exceeded
+- What line number is causing the error? Line 12
+- What can you deduce about the cause of the error? The function is not correctly handling the base case for the recursion, leading to infinite recursion.
 
 
 PART 2: State Assumptions

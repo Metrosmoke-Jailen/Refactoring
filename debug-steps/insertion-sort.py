@@ -3,16 +3,19 @@ Exercise 3
 
 PART 1: Gather Information
 Gather information about the source of the error and paste your findings here. E.g.:
-- What is the expected vs. the actual output?
-- What error message (if any) is there?
-- What line number is causing the error?
-- What can you deduce about the cause of the error?
+- What is the expected vs. the actual output? Expected: [1, 2, 3, 5, 6], Actual: IndexError
+- What error message (if any) is there? IndexError: list index out of range
+- What line number is causing the error? Line 26
+- What can you deduce about the cause of the error? The variable j is being decremented without proper bounds checking, leading to an attempt to access an index that is out of range.
 
 
 PART 2: State Assumptions
 State your assumptions here or say them out loud to your partner ...
 Make sure to be SPECIFIC about what each of your assumptions is!
 HINT: It may help to draw a picture to clarify what your assumptions are.
+1. i represents the current element being inserted into the sorted portion.
+2. key stores the value that needs to be inserted.
+3. j represents the index immediately before the current element.
 
 Answer:
 line 26, in insertion_sort

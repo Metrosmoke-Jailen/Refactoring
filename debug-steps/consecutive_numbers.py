@@ -3,14 +3,17 @@ Exercise 2
 
 PART 1: Gather Information
 Gather information about the source of the error and paste your findings here. E.g.:
-- What is the expected vs. the actual output?
-- What error message (if any) is there?
-- What line number is causing the error?
-- What can you deduce about the cause of the error?
+- What is the expected vs. the actual output? Expected: True, Actual: False
+- What error message (if any) is there? None
+- What line number is causing the error? N/A
+- What can you deduce about the cause of the error? The function is not correctly identifying the sequence of consecutive numbers due to the way the loop and conditions are structured.
 
 PART 2: State Assumptions
 State your assumptions here or say them out loud to your partner ...
 Make sure to be SPECIFIC about what each of your assumptions is!
+1. i represents the starting index of a potential sequence
+2. list_of_nums[i+1] should be exactly one greater than the first number
+3. list_of_nums[i+2] should be exactly two greater than the first number
 
 Answer:
 No error message, but answer 2 returns False when it should return True.  The else statement within the for loop is causing the condition to return False before checking the rest of the list, removing it will fix the issue
