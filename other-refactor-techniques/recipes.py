@@ -1,29 +1,96 @@
-# by Kami Bigdely
 # Extract Class
-foods = {'butternut squash soup':[45, True, 'soup','North African',\
-     ['butter squash','onion','carrot', 'garlic','butter','black pepper', 'cinnamon','coconut milk']\
-        ,'1. Grill the butter squash, onion, carrot and garlic in the oven until'
-          'they get soft and golden on top 2. Put all in blender with'
-          'butter and coconut milk. Blend them till they become puree. Then move the content into a pot'
-               '. Add coconut milk. Simmer for 5 mintues.'],
-        'shirazi salad':[5, True, 'salad','Iranian', ['cucumber', 'tomato', 'onion', 'lemon juice'], \
-            '1. dice cucumbers, tomatoes and onions 2. put all into a bowl 3. pour lemon juice 3. add salt'
-                '4. Mixed them thoroughly'],
-        'Home-made Beef Sausage': [60, False, 'deli','All',['sausage casing', 'regular ground beef','garlic',\
-            'corriander seeds','black pepper seeds','fennel seed','paprika'],'1. In a blender,'
-                ' blend corriander seeds, black pepper seeds, fennel seeds and garlic to make'
-                'the seasonings 2. In a bowl, mix ground beef with the'
-                'seasoning 3. Add all the content to a sausage stuffer. Put the casing on'
-                "the stuffer funnel. Rotate the stuffer's handle (or turn it on) to make your yummy sausages!"]}
+from dataclasses import dataclass
 
-for key, value in foods.items():
-    print("Name:",key)
-    print("Prep time:",value[0], "mins")
-    print("Is Veggie?", 'Yes' if value[1] else "No")
-    print("Food Type:", value[2])
-    print("Cuisine:", value[3])
-    for item in value[4]:
-        print(item, end=', ')
-    print()
-    print("recipe", value[5])
-    print("***")
+@dataclass
+class Recipe:
+    """Stores and displays information about a recipe."""
+
+    name: str
+    preparation_time: int
+    is_vegetarian: bool
+    food_type: str
+    cuisine: str
+    ingredients: list
+    instructions: str
+
+    def display(self):
+        """Print the recipe's information."""
+        vegetarian = "Yes" if self.is_vegetarian else "No"
+
+        print("Name:", self.name)
+        print("Prep time:", self.preparation_time, "mins")
+        print("Is Veggie?", vegetarian)
+        print("Food Type:", self.food_type)
+        print("Cuisine:", self.cuisine)
+        print("Ingredients:", ", ".join(self.ingredients))
+        print("Recipe:", self.instructions)
+        print("***")
+
+recipes = [
+    Recipe(
+        name="Butternut Squash Soup",
+        preparation_time=45,
+        is_vegetarian=True,
+        food_type="soup",
+        cuisine="North African",
+        ingredients=[
+            "butternut squash",
+            "onion",
+            "carrot",
+            "garlic",
+            "butter",
+            "black pepper",
+            "cinnamon",
+            "coconut milk",
+        ],
+        instructions=(
+            "Grill the squash, onion, carrot, and garlic until soft "
+            "and golden. Blend them with butter and coconut milk. "
+            "Transfer the mixture to a pot, add coconut milk, and "
+            "simmer for 5 minutes."
+        ),
+    ),
+    Recipe(
+        name="Shirazi Salad",
+        preparation_time=5,
+        is_vegetarian=True,
+        food_type="salad",
+        cuisine="Iranian",
+        ingredients=[
+            "cucumber",
+            "tomato",
+            "onion",
+            "lemon juice",
+        ],
+        instructions=(
+            "Dice the cucumbers, tomatoes, and onions. Put them "
+            "into a bowl, add lemon juice and salt, and mix thoroughly."
+        ),
+    ),
+    Recipe(
+        name="Home-made Beef Sausage",
+        preparation_time=60,
+        is_vegetarian=False,
+        food_type="deli",
+        cuisine="All",
+        ingredients=[
+            "sausage casing",
+            "regular ground beef",
+            "garlic",
+            "coriander seeds",
+            "black pepper seeds",
+            "fennel seed",
+            "paprika",
+        ],
+        instructions=(
+            "Blend coriander seeds, black pepper seeds, fennel seeds, "
+            "and garlic to make the seasoning. Mix the seasoning with "
+            "ground beef. Put the mixture into a sausage stuffer, "
+            "fit the casing over the funnel, and fill the casing."
+        ),
+    ),
+]
+
+if __name__ == "__main__":
+    for recipe in recipes:
+        recipe.display()
