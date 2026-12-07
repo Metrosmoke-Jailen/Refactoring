@@ -1,3 +1,7 @@
+
+import re
+
+
 def extract_position(line):
     """
     Extracts a numeric x-coordinate from a message.
@@ -35,4 +39,3 @@ if __name__ == "__main__":
         "|update| the positron location in the particle accelerator is x:21.432"
     )
     print(result2)
-
