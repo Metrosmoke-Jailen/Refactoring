@@ -4,7 +4,6 @@
 MIN_GPA = 2.5
 TOP_STUDENT_PERCENTILE = 0.9
 
-
 class Employer:
     """Represent an employer receiving student contact information."""
 
@@ -17,7 +16,6 @@ class Employer:
             "Students' contact info were sent to",
             self.name + "."
         )
-
 
 class Student:
     """Represent a student and their academic information."""
@@ -36,7 +34,6 @@ class Student:
             "Congrats",
             self.name + ". You graduated successfully!"
         )
-
 
 class School:
     """Manage students and graduation activities."""
@@ -98,7 +95,6 @@ class School:
         self.send_congratulation_emails()
         self.notify_top_employers()
 
-
 def main():
     """Create students and process their graduation."""
 
@@ -113,7 +109,6 @@ def main():
 
     school = School(students)
     school.process_graduation()
-
 
 if __name__ == "__main__":
     main()

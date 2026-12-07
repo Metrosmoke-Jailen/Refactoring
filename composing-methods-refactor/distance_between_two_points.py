@@ -3,7 +3,6 @@
 
 import math
 
-
 def calculate_distance(x1, y1, x2, y2):
     """Calculate the Euclidean distance between two points."""
     x_difference = x1 - x2
@@ -12,7 +11,6 @@ def calculate_distance(x1, y1, x2, y2):
     return math.sqrt(
         x_difference ** 2 + y_difference ** 2
     )
-
 
 def main():
     """Calculate and display two distances."""
@@ -30,7 +28,6 @@ def main():
 
     length = calculate_distance(xa, ya, xb, yb)
     print("Length:", length)
-
 
 if __name__ == "__main__":
     main()

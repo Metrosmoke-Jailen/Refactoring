@@ -3,7 +3,6 @@
 
 import math
 
-
 def get_grades():
     """Collect five grades from the user."""
     grades = []
@@ -13,11 +12,9 @@ def get_grades():
 
     return grades
 
-
 def calculate_mean(grades):
     """Calculate the arithmetic mean of the grades."""
     return sum(grades) / len(grades)
-
 
 def calculate_standard_deviation(grades, mean):
     """Calculate the population standard deviation."""
@@ -26,7 +23,6 @@ def calculate_standard_deviation(grades, mean):
     )
 
     return math.sqrt(squared_differences / len(grades))
-
 
 def print_statistics(mean, standard_deviation):
     """Display the calculated grade statistics."""
@@ -38,7 +34,6 @@ def print_statistics(mean, standard_deviation):
     )
     print("****** END ******")
 
-
 def main():
     """Run the grade statistics program."""
     grades = get_grades()
@@ -48,7 +43,6 @@ def main():
     )
 
     print_statistics(mean, standard_deviation)
-
 
 if __name__ == "__main__":
     main()

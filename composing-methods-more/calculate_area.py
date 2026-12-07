@@ -2,27 +2,40 @@
 # Rename Method
 # Reference: https://parade.com/1039985/marynliles/pick-up-lines/
 
-def cal_un_gr(graph):   # TODO: Rename this function to reflect what it's doing.
-    """Calculate the area under the input graph."""
-    # bla bla bla.
+
+"""Demonstrate descriptive function naming."""
+
+
+def calculate_area_under_graph(graph):
+    """Calculate the area under the provided graph."""
+    # Original implementation is not provided.
     pass
 
-#####################
+def find_maximum_value(values):
+    """Return the largest value in a list."""
 
-def get_value(li):  # TODO: Rename this function to reflect what it's doing.
-    m = li[0]
-    for value in li:
-        if value > m:
-            m = value
-    return m
+    maximum_value = values[0]
 
+    for value in values:
+        if value > maximum_value:
+            maximum_value = value
 
-li = [5, -1, 43, 32, 87, -100]
-print(get_value(li))
+    return maximum_value
 
-############################
-def process(sentence):  # TODO: Rename this function to reflect what it's doing.
-    words = sentence[0:].split(' ')
-    return words
+def split_sentence_into_words(sentence):
+    """Split a sentence into individual words."""
+    return sentence.split()
 
-print(process('If you were a vegetable, you’d be a ‘cute-cumber.'))
+def main():
+    """Demonstrate the refactored functions."""
+
+    numbers = [5, -1, 43, 32, 87, -100]
+
+    print(find_maximum_value(numbers))
+
+    sentence = "If you were a vegetable, you'd be a cute-cumber."
+
+    print(split_sentence_into_words(sentence))
+
+if __name__ == "__main__":
+    main()
