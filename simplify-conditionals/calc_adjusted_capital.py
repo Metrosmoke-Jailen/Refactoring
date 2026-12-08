@@ -2,13 +2,22 @@
 # Replace nested conditional with guard clauses.
 
 ADJ_FACTOR = 0.7
+
 def get_adjusted_capital(capital, rate, duration, income):
-    result = 0
-    if (capital > 0):
-        if (rate > 0 and duration > 0):
-            result = (income / duration) * ADJ_FACTOR
+    if capital <= 0:
+        return 0
 
-    return result
+    if rate <= 0 or duration <= 0:
+        return 0
 
-adjusted_capital = get_adjusted_capital(50000, 4,10, 10000)
-print(adjusted_capital)
+    return (income / duration) * ADJ_FACTOR
+
+if __name__ == "__main__":
+    adjusted_capital = get_adjusted_capital(
+        50000,
+        4,
+        10,
+        10000,
+    )
+
+    print(adjusted_capital)

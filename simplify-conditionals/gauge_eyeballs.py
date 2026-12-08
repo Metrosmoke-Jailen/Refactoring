@@ -15,6 +15,21 @@ eye_height = 23.7  # [mm]
 iris_width = 20.2  # [mm]
 iris_height = 19.7 # [mm]
 
-if eye_size > 0.45 and (math.pi*iris_width/2*iris_height/2) / eye_size >= 0.69 and \
-        eye_height/eye_width >= 0.59:
-    print("I’m sorry I wasn’t part of your past, can I make it up by being in your future?")
+iris_area = math.pi * (iris_width / 2) * (iris_height / 2)
+
+iris_to_eye_area_ratio = iris_area / eye_size
+eye_height_to_width_ratio = eye_height / eye_width
+
+has_sufficient_eye_size = eye_size > 0.45
+has_sufficient_iris_ratio = iris_to_eye_area_ratio >= 0.69
+has_sufficient_eye_proportion = eye_height_to_width_ratio >= 0.59
+
+if (
+    has_sufficient_eye_size
+    and has_sufficient_iris_ratio
+    and has_sufficient_eye_proportion
+):
+    print(
+        "I’m sorry I wasn’t part of your past, "
+        "can I make it up by being in your future?"
+    )

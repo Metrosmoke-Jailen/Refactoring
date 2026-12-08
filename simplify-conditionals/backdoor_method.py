@@ -3,13 +3,18 @@
 # Reference: https://searchcode.com/file/92870153/frameworkconsole/framework.py/
 
 def backdoor_srcmethod():
-    running = True
-    while running:
-        print( "Puts the Android Agent inside an Android App APK. The application runs normally, with extra functionality.")
-        inputfile = input('APK to Backdoor: ').strip()
-        if inputfile == '':
-            running = False
-        else:
-            print('doing other stuff.') 
+    while True:
+        print(
+            "Puts the Android Agent inside an Android App APK. "
+            "The application runs normally, with extra functionality."
+        )
 
-backdoor_srcmethod()
+        input_file = input("APK to Backdoor: ").strip()
+
+        if not input_file:
+            return
+
+        print("Doing other stuff.")
+
+if __name__ == "__main__":
+    backdoor_srcmethod()
